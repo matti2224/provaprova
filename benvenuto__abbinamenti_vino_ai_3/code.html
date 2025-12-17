@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Benvenuto: Abbinamenti Vino AI</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;700;900&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#e21235",
+              "background-light": "#f8f6f6",
+              "background-dark": "#221013",
+            },
+            fontFamily: {
+              "display": ["Work Sans", "sans-serif"],
+              "body": ["Noto Sans", "sans-serif"],
+            },
+            borderRadius: {
+              "DEFAULT": "0.25rem", 
+              "lg": "0.5rem", 
+              "xl": "0.75rem", 
+              "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+<style>
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #221013; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #543b3f; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #e21235; 
+        }
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white overflow-x-hidden">
+<div class="relative flex min-h-screen w-full flex-col overflow-hidden">
+<!-- Navbar -->
+<div class="layout-container flex w-full flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#39282b] bg-[#181112] px-4 py-3 md:px-10 lg:px-40">
+<div class="flex items-center gap-4 text-white">
+<div class="size-8 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-size: 32px;">wine_bar</span>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">VinoAI</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="hidden items-center gap-9 md:flex">
+<a class="text-white text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">About</a>
+<a class="text-white text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">History</a>
+<a class="text-white text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Login</a>
+</div>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary hover:bg-red-700 transition-colors text-white text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Sign Up</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-[#39282b]" data-alt="User profile placeholder showing abstract silhouette" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBCIDM07akIi5on2rlEEouIDk6xYK-HVa4CFNO_gjiAunuVnY6Id9wEkHS-3-AE_wKqc8xBfP2b_MsWUbgr00Z73Snqxt1JJxlyajFLeg97jagJ-rvwqKjGMHQyvxmkbJZOnxiSEb8x6DbM_XC7mRw9bgJF45KPq-3Y1KRCSuE7VrA7jwD1kVKsNE89BN1vxUQM1FcS-s_2aAxxHczSN0zH-fX8uu055hmGMW4l0_11ZGCK8rKgN4AQkkvfFlI6dvsFtrBaWXbgYeTK");'>
+</div>
+</div>
+</header>
+</div>
+<!-- Main Content Wrapper -->
+<main class="flex flex-1 flex-col">
+<!-- Hero Section -->
+<section class="relative flex flex-col items-center justify-center py-10 px-4 md:px-10 lg:px-40 bg-[#181112]">
+<div class="layout-content-container flex flex-col max-w-[960px] w-full flex-1">
+<div class="@container">
+<div class="@[480px]:p-4">
+<div class="relative flex min-h-[560px] flex-col gap-6 overflow-hidden bg-cover bg-center bg-no-repeat @[480px]:gap-8 rounded-xl items-center justify-center p-8 shadow-2xl" data-alt="Dark moody wine cellar with barrels and soft lighting" style='background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCvJL-KGwOFyR1gCsm9IWEPXv_Qm3cTAB_jrMkgWyqQvkz0U1ltIzrr1TWWMdXGyQmJxJFWXOxMBd_NqFGPKZf0ofH9bU9oJeecYKUIhcWzufAshqWrqLLUHT23l384pGkgXkU8NT5ZUDn2FOKg_ui_9VbC5w9K46w8id1HGHBRSjQxRCSJLef_B-K2XfTfrFLtjauBCuOp5WnuV19_kY9HLVd2lf6aq1_f1fT4RVz6_EvIK8NY2IBAWnzpndYgqNC4hOZ-0byVpUHx");'>
+<div class="flex flex-col gap-4 text-center z-10 max-w-2xl">
+<h1 class="text-white text-4xl font-black leading-tight tracking-[-0.033em] @[480px]:text-6xl drop-shadow-lg">
+                                        Your Personal AI Sommelier
+                                    </h1>
+<h2 class="text-zinc-200 text-base font-normal leading-normal @[480px]:text-lg drop-shadow-md">
+                                        Unlock the secrets of gastronomy. Enter a wine, and let our AI suggest the ultimate culinary experience.
+                                    </h2>
+</div>
+<label class="flex flex-col min-w-40 h-14 w-full max-w-[580px] @[480px]:h-16 z-10 shadow-xl mt-4">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full group focus-within:ring-2 focus-within:ring-primary transition-all">
+<div class="text-[#b99da1] flex border border-[#543b3f] bg-[#271c1d]/90 backdrop-blur-sm items-center justify-center pl-[20px] rounded-l-lg border-r-0">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-none text-white focus:outline-0 focus:ring-0 border border-[#543b3f] bg-[#271c1d]/90 backdrop-blur-sm focus:border-[#543b3f] h-full placeholder:text-[#b99da1] px-[15px] border-r-0 border-l-0 text-base font-normal leading-normal" placeholder="Enter a wine (e.g., Barolo, Chianti Classico)..." value=""/>
+<div class="flex items-center justify-center rounded-r-lg border-l-0 border border-[#543b3f] bg-[#271c1d]/90 backdrop-blur-sm pr-[7px]">
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-6 @[480px]:h-12 bg-primary hover:bg-red-700 transition-colors text-white text-sm font-bold leading-normal tracking-[0.015em] @[480px]:text-base">
+<span class="truncate">Find Pairing</span>
+</button>
+</div>
+</div>
+</label>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Feature Section -->
+<section class="bg-[#181112] px-4 md:px-10 lg:px-40 pb-20 pt-10">
+<div class="flex flex-1 justify-center">
+<div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+<div class="flex flex-col gap-10 px-4 py-10 @container">
+<div class="flex flex-col gap-4 text-center items-center">
+<h1 class="text-white tracking-light text-[32px] font-bold leading-tight @[480px]:text-4xl max-w-[720px]">
+                                    Why use VinoAI?
+                                </h1>
+<p class="text-[#b99da1] text-base font-normal leading-normal max-w-[720px]">Experience the future of dining with our advanced features.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Feature 1 -->
+<div class="flex flex-1 gap-4 rounded-xl border border-[#543b3f] bg-[#271c1d] p-6 flex-col hover:border-primary/50 transition-colors group">
+<div class="text-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" style="font-size: 32px;">psychology</span>
+</div>
+<div class="flex flex-col gap-2">
+<h2 class="text-white text-lg font-bold leading-tight">AI Analysis</h2>
+<p class="text-[#b99da1] text-sm font-normal leading-relaxed">Deep learning models analyze thousands of flavor profiles instantly to find the perfect match.</p>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="flex flex-1 gap-4 rounded-xl border border-[#543b3f] bg-[#271c1d] p-6 flex-col hover:border-primary/50 transition-colors group">
+<div class="text-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" style="font-size: 32px;">public</span>
+</div>
+<div class="flex flex-col gap-2">
+<h2 class="text-white text-lg font-bold leading-tight">Global Cuisine</h2>
+<p class="text-[#b99da1] text-sm font-normal leading-relaxed">From Italian classics to modern Asian fusion, get pairings for any culinary tradition.</p>
+</div>
+</div>
+<!-- Feature 3 -->
+<div class="flex flex-1 gap-4 rounded-xl border border-[#543b3f] bg-[#271c1d] p-6 flex-col hover:border-primary/50 transition-colors group">
+<div class="text-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" style="font-size: 32px;">verified</span>
+</div>
+<div class="flex flex-col gap-2">
+<h2 class="text-white text-lg font-bold leading-tight">Sommelier Approved</h2>
+<p class="text-[#b99da1] text-sm font-normal leading-relaxed">Verified by top sommeliers to ensure every suggestion meets the highest standards of taste.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#181112] border-t border-[#39282b]">
+<div class="layout-container flex flex-col justify-center px-4 md:px-10 lg:px-40 py-10">
+<div class="flex flex-col gap-8 items-center text-center">
+<div class="flex flex-wrap items-center justify-center gap-8">
+<a class="text-[#b99da1] hover:text-white text-base font-normal leading-normal transition-colors" href="#">Privacy Policy</a>
+<a class="text-[#b99da1] hover:text-white text-base font-normal leading-normal transition-colors" href="#">Terms of Service</a>
+<a class="text-[#b99da1] hover:text-white text-base font-normal leading-normal transition-colors" href="#">Contact Us</a>
+</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="text-[#b99da1] hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">alternate_email</span>
+</a>
+<a class="text-[#b99da1] hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">photo_camera</span>
+</a>
+<a class="text-[#b99da1] hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">thumb_up</span>
+</a>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-center gap-2 text-[#b99da1]">
+<span class="material-symbols-outlined text-sm">restaurant</span>
+<span class="text-sm font-medium">Powered by advanced culinary algorithms</span>
+</div>
+<p class="text-[#543b3f] text-sm font-normal leading-normal">© 2023 VinoAI. All rights reserved.</p>
+</div>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

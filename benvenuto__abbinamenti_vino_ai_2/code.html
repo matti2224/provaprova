@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html class="dark" lang="it"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Benvenuto: Abbinamenti Vino AI</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Lato:wght@300;400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#d4af37","primary-hover": "#b5952f",
+              "secondary": "#722f37","background-dark": "#0c0506","surface-dark": "#1a1012","border-color": "#3d2b2e",
+              "text-muted": "#9ca3af",
+            },
+            fontFamily: {
+              "serif": ["Playfair Display", "serif"],
+              "sans": ["Lato", "sans-serif"],
+            },
+            borderRadius: {
+              "DEFAULT": "2px", 
+              "lg": "4px", 
+              "xl": "8px", 
+              "full": "9999px"
+            },
+            backgroundImage: {
+              'hero-gradient': 'linear-gradient(rgba(12, 5, 6, 0.8), rgba(12, 5, 6, 0.6))',
+            }
+          },
+        },
+      }
+    </script>
+<style>::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0c0506; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3d2b2e; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37; 
+        }
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 300,'GRAD' 0,
+            'opsz' 24
+        }
+        .gold-text-gradient {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-background-dark font-sans text-gray-100 overflow-x-hidden antialiased selection:bg-primary selection:text-black">
+<div class="relative flex min-h-screen w-full flex-col overflow-hidden">
+<div class="layout-container flex w-full flex-col sticky top-0 z-50">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-border-color bg-background-dark/95 backdrop-blur-md px-4 py-4 md:px-10 lg:px-40 shadow-md transition-all duration-300">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-size: 36px; font-weight: 200;">wine_bar</span>
+</div>
+<div class="flex flex-col">
+<h2 class="text-white text-xl md:text-2xl font-serif font-bold tracking-widest uppercase leading-none">Cantina <span class="text-primary">Fregnan</span></h2>
+<span class="text-[10px] tracking-[0.3em] uppercase text-gray-400 font-sans mt-1">Vini dal 1928</span>
+</div>
+</div>
+<div class="flex flex-1 justify-end gap-8 items-center">
+<div class="hidden items-center gap-8 md:flex">
+<a class="text-gray-300 text-sm font-medium tracking-wide hover:text-primary transition-colors uppercase" href="#">Chi Siamo</a>
+<a class="text-gray-300 text-sm font-medium tracking-wide hover:text-primary transition-colors uppercase" href="#">La Storia</a>
+<a class="text-gray-300 text-sm font-medium tracking-wide hover:text-primary transition-colors uppercase" href="#">Vini</a>
+</div>
+<button class="hidden md:flex cursor-pointer items-center justify-center overflow-hidden border border-primary text-primary hover:bg-primary hover:text-black transition-all duration-300 h-10 px-6 uppercase text-xs font-bold tracking-widest">
+<span class="truncate">Accedi</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-primary/50 cursor-pointer hover:border-primary transition-colors" data-alt="User profile placeholder showing abstract silhouette" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBCIDM07akIi5on2rlEEouIDk6xYK-HVa4CFNO_gjiAunuVnY6Id9wEkHS-3-AE_wKqc8xBfP2b_MsWUbgr00Z73Snqxt1JJxlyajFLeg97jagJ-rvwqKjGMHQyvxmkbJZOnxiSEb8x6DbM_XC7mRw9bgJF45KPq-3Y1KRCSuE7VrA7jwD1kVKsNE89BN1vxUQM1FcS-s_2aAxxHczSN0zH-fX8uu055hmGMW4l0_11ZGCK8rKgN4AQkkvfFlI6dvsFtrBaWXbgYeTK");'>
+</div>
+</div>
+</header>
+</div>
+<main class="flex flex-1 flex-col">
+<section class="relative flex flex-col items-center justify-center py-16 px-4 md:px-10 lg:px-40 bg-background-dark">
+<div class="layout-content-container flex flex-col max-w-[1024px] w-full flex-1">
+<div class="@container">
+<div class="@[480px]:p-0">
+<div class="relative flex min-h-[600px] flex-col gap-8 overflow-hidden bg-cover bg-center bg-no-repeat rounded-sm items-center justify-center p-8 shadow-2xl border border-border-color/30" data-alt="Dark moody wine cellar with barrels and soft lighting" style='background-image: linear-gradient(rgba(12, 5, 6, 0.75), rgba(12, 5, 6, 0.6)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCvJL-KGwOFyR1gCsm9IWEPXv_Qm3cTAB_jrMkgWyqQvkz0U1ltIzrr1TWWMdXGyQmJxJFWXOxMBd_NqFGPKZf0ofH9bU9oJeecYKUIhcWzufAshqWrqLLUHT23l384pGkgXkU8NT5ZUDn2FOKg_ui_9VbC5w9K46w8id1HGHBRSjQxRCSJLef_B-K2XfTfrFLtjauBCuOp5WnuV19_kY9HLVd2lf6aq1_f1fT4RVz6_EvIK8NY2IBAWnzpndYgqNC4hOZ-0byVpUHx");'>
+<div class="absolute inset-4 border border-white/10 pointer-events-none"></div>
+<div class="flex flex-col gap-6 text-center z-10 max-w-3xl px-4">
+<div class="mb-2">
+<span class="text-primary uppercase tracking-[0.2em] text-sm font-bold">L'arte del vino e dell'abbinamento</span>
+</div>
+<h1 class="text-white text-5xl md:text-7xl font-serif font-medium leading-tight tracking-tight drop-shadow-2xl">
+        Il tuo Sommelier <span class="italic text-primary">Virtuale</span>
+</h1>
+<h2 class="text-gray-300 text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto">
+        Scopri l'eccellenza. Inserisci il nome di un vino e lasciati guidare dalla nostra intelligenza artificiale verso l'abbinamento gastronomico perfetto.
+    </h2>
+</div>
+<label class="flex flex-col min-w-40 h-16 w-full max-w-[640px] z-10 mt-8 shadow-2xl group">
+<div class="flex w-full flex-1 items-stretch border border-primary/40 bg-black/60 backdrop-blur-md transition-all hover:border-primary focus-within:border-primary focus-within:ring-1 focus-within:ring-primary/50">
+<div class="text-primary flex items-center justify-center pl-6 pr-2">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden bg-transparent text-white focus:outline-0 focus:ring-0 border-0 h-full placeholder:text-gray-500 px-2 text-lg font-light" placeholder="Cerca un vino (es. Amarone, Prosecco)..." value=""/>
+<div class="flex items-center justify-center pr-2 py-2">
+<button class="flex min-w-[120px] cursor-pointer items-center justify-center overflow-hidden h-full bg-primary hover:bg-white hover:text-black transition-all duration-300 text-black text-sm font-bold uppercase tracking-wider px-6">
+<span class="truncate">Abbinare</span>
+</button>
+</div>
+</div>
+</label>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="bg-background-dark px-4 md:px-10 lg:px-40 pb-24 pt-12 relative border-t border-border-color">
+<div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent"></div>
+<div class="flex flex-1 justify-center">
+<div class="layout-content-container flex flex-col max-w-[1024px] flex-1">
+<div class="flex flex-col gap-16 px-4 py-10">
+<div class="flex flex-col gap-4 text-center items-center">
+<h3 class="text-primary uppercase tracking-[0.2em] text-xs font-bold">Innovazione e Tradizione</h3>
+<h1 class="text-white text-4xl md:text-5xl font-serif font-normal leading-tight max-w-[800px]">
+    Perché scegliere Cantina Fregnan AI?
+</h1>
+<p class="text-gray-400 text-lg font-light leading-relaxed max-w-[720px]">Uniamo la sapienza enologica secolare con la tecnologia più avanzata.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="flex flex-1 gap-6 p-8 flex-col border border-border-color bg-surface-dark hover:border-primary/60 transition-all duration-500 group hover:-translate-y-1">
+<div class="text-primary group-hover:scale-110 transition-transform duration-500 origin-left">
+<span class="material-symbols-outlined" style="font-size: 40px; font-weight: 200;">psychology</span>
+</div>
+<div class="flex flex-col gap-3">
+<h2 class="text-white text-xl font-serif font-medium tracking-wide">Analisi AI Avanzata</h2>
+<p class="text-gray-400 text-sm font-light leading-relaxed">I nostri algoritmi analizzano migliaia di profili aromatici per suggerirti l'armonia perfetta.</p>
+</div>
+</div>
+<div class="flex flex-1 gap-6 p-8 flex-col border border-border-color bg-surface-dark hover:border-primary/60 transition-all duration-500 group hover:-translate-y-1">
+<div class="text-primary group-hover:scale-110 transition-transform duration-500 origin-left">
+<span class="material-symbols-outlined" style="font-size: 40px; font-weight: 200;">public</span>
+</div>
+<div class="flex flex-col gap-3">
+<h2 class="text-white text-xl font-serif font-medium tracking-wide">Cucina Internazionale</h2>
+<p class="text-gray-400 text-sm font-light leading-relaxed">Dai piatti della tradizione veneta alle specialità esotiche, trova l'abbinamento ideale.</p>
+</div>
+</div>
+<div class="flex flex-1 gap-6 p-8 flex-col border border-border-color bg-surface-dark hover:border-primary/60 transition-all duration-500 group hover:-translate-y-1">
+<div class="text-primary group-hover:scale-110 transition-transform duration-500 origin-left">
+<span class="material-symbols-outlined" style="font-size: 40px; font-weight: 200;">verified</span>
+</div>
+<div class="flex flex-col gap-3">
+<h2 class="text-white text-xl font-serif font-medium tracking-wide">Garanzia di Qualità</h2>
+<p class="text-gray-400 text-sm font-light leading-relaxed">Approvato dai nostri esperti sommelier per garantire un'esperienza di degustazione superiore.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-surface-dark border-t border-border-color">
+<div class="layout-container flex flex-col justify-center px-4 md:px-10 lg:px-40 py-16">
+<div class="flex flex-col gap-10 items-center text-center">
+<div class="flex items-center gap-3 mb-4">
+<div class="text-primary">
+<span class="material-symbols-outlined" style="font-size: 32px;">wine_bar</span>
+</div>
+<span class="text-white text-xl font-serif font-bold uppercase tracking-widest">Cantina Fregnan</span>
+</div>
+<div class="flex flex-wrap items-center justify-center gap-x-12 gap-y-4">
+<a class="text-gray-400 hover:text-primary text-sm font-medium tracking-wider uppercase transition-colors" href="#">Privacy</a>
+<a class="text-gray-400 hover:text-primary text-sm font-medium tracking-wider uppercase transition-colors" href="#">Termini</a>
+<a class="text-gray-400 hover:text-primary text-sm font-medium tracking-wider uppercase transition-colors" href="#">Contatti</a>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="text-gray-500 hover:text-primary transition-all transform hover:scale-110" href="#">
+<span class="material-symbols-outlined">alternate_email</span>
+</a>
+<a class="text-gray-500 hover:text-primary transition-all transform hover:scale-110" href="#">
+<span class="material-symbols-outlined">photo_camera</span>
+</a>
+<a class="text-gray-500 hover:text-primary transition-all transform hover:scale-110" href="#">
+<span class="material-symbols-outlined">thumb_up</span>
+</a>
+</div>
+<div class="flex flex-col gap-3 mt-4">
+<div class="flex items-center justify-center gap-2 text-gray-500">
+<span class="material-symbols-outlined text-sm">restaurant</span>
+<span class="text-xs tracking-widest uppercase">Powered by advanced culinary algorithms</span>
+</div>
+<p class="text-gray-600 text-xs font-light tracking-wide">© 2023 Cantina Fregnan. Tutti i diritti riservati.</p>
+</div>
+</div>
+</div>
+</footer>
+</div>
+
+</body></html>

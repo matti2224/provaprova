@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="it"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Risultato Abbinamento AI - WineMatch</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700;900&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e21235",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221013",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-white min-h-screen flex flex-col">
+<!-- Header -->
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-gray-200 dark:border-[#39282b] bg-white dark:bg-[#181112] px-10 py-3 w-full">
+<div class="flex items-center gap-4 text-gray-900 dark:text-white">
+<div class="size-6 text-primary">
+<span class="material-symbols-outlined !text-[24px]">wine_bar</span>
+</div>
+<h2 class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">WineMatch AI</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="flex items-center gap-9 hidden md:flex">
+<a class="text-gray-700 hover:text-primary dark:text-white dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Home</a>
+<a class="text-gray-700 hover:text-primary dark:text-white dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">My Cellar</a>
+<a class="text-gray-700 hover:text-primary dark:text-white dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">History</a>
+<a class="text-gray-700 hover:text-primary dark:text-white dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Profile</a>
+</div>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary hover:bg-red-700 text-white text-sm font-bold leading-normal tracking-[0.015em] transition-colors">
+<span class="truncate">Sign In</span>
+</button>
+</div>
+</header>
+<main class="flex-1 flex justify-center w-full px-4 py-8 md:px-10 lg:px-20">
+<div class="layout-content-container flex flex-col max-w-[1200px] flex-1 gap-6">
+<!-- Page Heading & Context -->
+<div class="flex flex-col gap-2 p-4 md:p-0">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-gray-200 dark:border-[#543b3f] pb-6">
+<div class="flex flex-col gap-2">
+<p class="text-gray-900 dark:text-white text-3xl md:text-5xl font-black leading-tight tracking-[-0.033em]">Il Tuo Abbinamento Perfetto</p>
+<p class="text-gray-500 dark:text-[#b99da1] text-base font-normal leading-normal">Ecco cosa la nostra AI ha creato per te oggi.</p>
+</div>
+<!-- Wine Badge -->
+<div class="inline-flex items-center gap-3 bg-gray-200 dark:bg-[#39282b] px-4 py-2 rounded-full border border-gray-300 dark:border-[#543b3f]">
+<span class="material-symbols-outlined text-primary !text-[20px]">liquor</span>
+<span class="text-gray-900 dark:text-white text-sm font-medium">Hai scelto: <span class="font-bold">Chianti Classico 2018</span></span>
+</div>
+</div>
+</div>
+<!-- Hero Split Section -->
+<div class="@container w-full">
+<div class="flex flex-col lg:flex-row gap-8 bg-white dark:bg-[#181112] rounded-2xl overflow-hidden shadow-lg border border-gray-200 dark:border-[#39282b]">
+<!-- Image Side -->
+<div class="w-full lg:w-1/2 relative min-h-[300px] lg:min-h-[500px]">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Gourmet plate of mushroom risotto with herbs" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDsGBESmvcmokYtKe82j0sFj8psGlo6Cgb4o5OvRyvrnpKc6IlQz9m13neEzC7O0MJNwkRNJK-lH8mmpcho4p1I8Cn80HqN51BRasypECynNjCK6U-XS-yqVWGod5xXax5psReQ1ePaclS9m-Nz5noB0jYGk_x642-_2TAP-LMU-N17RxhUb9q1kauDhF-dBwJp5q0ECezULQQfm0IGZpp3Ot0OkaccdgCiti0kQVXrVxYOfWgizf-A9QnmueKGpJ27-Tq506htMqaz");'>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-8 lg:p-12">
+<div class="inline-flex items-center gap-2 bg-primary/90 text-white text-xs font-bold px-3 py-1 rounded-full w-fit mb-3 backdrop-blur-sm">
+<span class="material-symbols-outlined !text-[14px]">auto_awesome</span>
+                                AI SUGGESTION
+                             </div>
+<h2 class="text-white text-2xl font-bold">Cucina Italiana Classica</h2>
+</div>
+</div>
+<!-- Content Side -->
+<div class="w-full lg:w-1/2 flex flex-col justify-center p-6 lg:p-12 gap-6">
+<div class="flex flex-col gap-3">
+<h1 class="text-gray-900 dark:text-white text-4xl font-black leading-tight tracking-tight">
+                                Risotto ai Funghi Porcini
+                            </h1>
+<div class="flex gap-4 text-sm text-gray-500 dark:text-[#b99da1] font-medium border-y border-gray-200 dark:border-[#543b3f] py-3">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined !text-[18px]">schedule</span> 45 Min</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined !text-[18px]">signal_cellular_alt</span> Media Difficoltà</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined !text-[18px]">group</span> 2 Persone</span>
+</div>
+<h2 class="text-gray-600 dark:text-[#d0c0c2] text-lg font-normal leading-relaxed mt-2">
+                                The earthy notes of the porcini mushrooms perfectly complement the strong tannins and acidity found in your Chianti Classico 2018. This dish balances the wine's structure while enhancing its savory characteristics.
+                            </h2>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-wrap gap-4 mt-4">
+<button class="flex-1 min-w-[200px] cursor-pointer items-center justify-center rounded-lg h-12 px-6 bg-[#39282b] hover:bg-[#543b3f] text-white text-base font-bold transition-all group">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">favorite</span>
+                                    Salva nei preferiti
+                                </span>
+</button>
+<button class="flex-1 min-w-[200px] cursor-pointer items-center justify-center rounded-lg h-12 px-6 bg-primary hover:bg-red-700 text-white text-base font-bold shadow-[0_0_15px_rgba(226,18,53,0.3)] hover:shadow-[0_0_20px_rgba(226,18,53,0.5)] transition-all group">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined animate-spin-slow group-hover:rotate-180 transition-transform duration-700">refresh</span>
+                                    Genera Nuova Idea
+                                </span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Details Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-4">
+<!-- Accordions Column (2/3 width on large screens) -->
+<div class="lg:col-span-2 flex flex-col gap-4">
+<h3 class="text-xl font-bold text-gray-900 dark:text-white px-2">Dettagli Abbinamento</h3>
+<details class="flex flex-col rounded-lg border border-gray-200 dark:border-[#543b3f] bg-white dark:bg-[#181112] px-6 py-4 group open:bg-gray-50 dark:open:bg-[#251a1c] transition-colors" open="">
+<summary class="flex cursor-pointer items-center justify-between gap-6 py-2 list-none">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">analytics</span>
+<p class="text-gray-900 dark:text-white text-lg font-bold leading-normal">Flavor Profile Analysis</p>
+</div>
+<span class="material-symbols-outlined text-gray-500 group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="pt-4 text-gray-600 dark:text-[#b99da1] text-base font-normal leading-relaxed border-t border-gray-200 dark:border-[#543b3f] mt-2">
+                            This pairing leverages the principle of congruence. The umami from the mushrooms mirrors the aged notes in the wine, creating a bridge between the food and drink. The acidity of the Chianti cuts through the creaminess of the risotto, cleansing the palate after each bite.
+                        </div>
+</details>
+<details class="flex flex-col rounded-lg border border-gray-200 dark:border-[#543b3f] bg-white dark:bg-[#181112] px-6 py-4 group open:bg-gray-50 dark:open:bg-[#251a1c] transition-colors">
+<summary class="flex cursor-pointer items-center justify-between gap-6 py-2 list-none">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">grocery</span>
+<p class="text-gray-900 dark:text-white text-lg font-bold leading-normal">Ingredienti Principali</p>
+</div>
+<span class="material-symbols-outlined text-gray-500 group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<ul class="pt-4 text-gray-600 dark:text-[#b99da1] text-base font-normal leading-relaxed border-t border-gray-200 dark:border-[#543b3f] mt-2 list-disc pl-5 space-y-1">
+<li>320g Riso Carnaroli</li>
+<li>400g Funghi Porcini Freschi</li>
+<li>1L Brodo Vegetale</li>
+<li>1/2 Cipolla Bianca</li>
+<li>50g Burro</li>
+<li>Parmigiano Reggiano (grattugiato)</li>
+</ul>
+</details>
+<details class="flex flex-col rounded-lg border border-gray-200 dark:border-[#543b3f] bg-white dark:bg-[#181112] px-6 py-4 group open:bg-gray-50 dark:open:bg-[#251a1c] transition-colors">
+<summary class="flex cursor-pointer items-center justify-between gap-6 py-2 list-none">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">skillet</span>
+<p class="text-gray-900 dark:text-white text-lg font-bold leading-normal">Consigli di Preparazione</p>
+</div>
+<span class="material-symbols-outlined text-gray-500 group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="pt-4 text-gray-600 dark:text-[#b99da1] text-base font-normal leading-relaxed border-t border-gray-200 dark:border-[#543b3f] mt-2">
+                            To truly respect the wine, avoid using too much heavy cream. Instead, rely on the "mantecatura" phase with cold butter and parmesan to achieve creaminess. A splash of the Chianti itself can be used to deglaze the pan after toasting the rice.
+                        </div>
+</details>
+</div>
+<!-- Suggested Alternative (Side Column) -->
+<div class="lg:col-span-1 flex flex-col gap-4">
+<h3 class="text-xl font-bold text-gray-900 dark:text-white px-2">Altre Idee Rapide</h3>
+<div class="flex flex-col gap-3">
+<!-- Mini Card 1 -->
+<div class="flex gap-4 p-3 rounded-lg bg-white dark:bg-[#181112] border border-gray-200 dark:border-[#39282b] hover:border-primary/50 cursor-pointer transition-colors group">
+<div class="w-20 h-20 rounded-md bg-cover bg-center shrink-0" data-alt="Closeup of grilled steak with rosemary" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA1j-dtljW6s3bWXkGIiY_inT_vPGvtF1oW5ECOJbeUH6VqRSUVSTpACYryPLLqUon-ZfOehlH6FjpfUJB3AGkuu6tSmxvC18VrJ1da2zbOIxArPV0Pa-dkFznHwJ1Q1bBulQks4dyCp5ej2zRSkJIEpT2911Yv2kT6WZ7kDxo700H1zmepSefZxyjTsdLeid_Icp-OaOvlJ39JLoKPXmI9RRMVNt5Y8LpWyLcDWqI5WyQNqMa3BXP37BFmcc_U1MRf3mqC2gRjpkXR");'></div>
+<div class="flex flex-col justify-center">
+<h4 class="text-gray-900 dark:text-white font-bold text-sm group-hover:text-primary transition-colors">Bistecca alla Fiorentina</h4>
+<p class="text-xs text-gray-500 dark:text-[#b99da1] mt-1 line-clamp-2">Classic pairing for Sangiovese based wines.</p>
+</div>
+</div>
+<!-- Mini Card 2 -->
+<div class="flex gap-4 p-3 rounded-lg bg-white dark:bg-[#181112] border border-gray-200 dark:border-[#39282b] hover:border-primary/50 cursor-pointer transition-colors group">
+<div class="w-20 h-20 rounded-md bg-cover bg-center shrink-0" data-alt="Plate of aged pecorino cheese and honey" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBwUt6-mai1Xft7A0B4TXsbAoILJ0XrCvcD5-nZ_XLO9BlKhvcedbhoRsc3ifpkGHwxNTVY9ZZH_nJ5j2CdIW3ymoBHOmffoXpSzL2EjeoZGmwRAnSoDH13Jp7WvKT4m4zIHW1s3zAAdG-7OpXKQli-HQPl9LBm8hroqhCpoYY_4qIEg8Vi1Aypp62k8RjeKVNcFnWO9D5xXXHD_qGBocgDtgwspa6zPIqme_ASeB-LBmp9AFAfS0iurkjsVaKY5GWebzB3PfNhnDd3");'></div>
+<div class="flex flex-col justify-center">
+<h4 class="text-gray-900 dark:text-white font-bold text-sm group-hover:text-primary transition-colors">Pecorino Stagionato</h4>
+<p class="text-xs text-gray-500 dark:text-[#b99da1] mt-1 line-clamp-2">Excellent for a post-dinner tasting session.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

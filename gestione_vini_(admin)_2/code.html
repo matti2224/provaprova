@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gestione Vini Admin</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e21235",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221013",
+                        "surface-dark": "#271c1d",
+                        "border-dark": "#543b3f",
+                        "text-muted": "#b99da1",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for dark theme consistency */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #221013; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #543b3f; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #e21235; 
+        }
+        
+        /* Range Slider Styling */
+        input[type=range] {
+            -webkit-appearance: none; 
+            background: transparent; 
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+        }
+        input[type=range]:focus {
+            outline: none; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-hidden h-screen flex">
+<!-- Sidebar -->
+<aside class="w-64 h-full flex flex-col border-r border-border-dark bg-background-dark hidden md:flex shrink-0">
+<div class="p-6 flex flex-col gap-8 h-full">
+<!-- User Profile -->
+<div class="flex gap-3 items-center">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12 border-2 border-primary" data-alt="Sommelier profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCJPo2pDlDB36SZRmgisBg3Olb15J_m_yRQv4fN0KLXN1jw2nZPaYPv1pj4aj0yJhrQDxpU3StL09E-mSqSGbvgAX-m02j4Fc20SDsBjq-Z3goXqKwUW-NMx6uB0MEIYxzVQz1YzKBJfHDYVI6I_Ynfo8SgK9U2J_XzI2yvryzIWDSIoLuhqX0skgDJxDnrbNCDS9Wz-P30lxyY6DX-aZLS0SKSn5Jwx08KwyttzMOVx5tpG2m_3Zf4wcvsy7G2Lz9GIU_TsqC2t1VI");'></div>
+<div class="flex flex-col">
+<h1 class="text-white text-base font-semibold leading-tight">Gestione Vini</h1>
+<p class="text-text-muted text-xs font-normal">Bentornato, Sommelier</p>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex flex-col gap-2 flex-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-muted hover:bg-surface-dark hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/20 text-primary border border-primary/20" href="#">
+<span class="material-symbols-outlined text-[24px] fill-1">wine_bar</span>
+<span class="text-sm font-medium">Inventario Vini</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-muted hover:bg-surface-dark hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">group</span>
+<span class="text-sm font-medium">Utenti</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-muted hover:bg-surface-dark hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">smart_toy</span>
+<span class="text-sm font-medium">AI Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-muted hover:bg-surface-dark hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+<span class="text-sm font-medium">Impostazioni</span>
+</a>
+</nav>
+<!-- Bottom Actions -->
+<div class="pt-4 border-t border-border-dark">
+<button class="flex w-full items-center gap-3 px-3 py-2.5 rounded-lg text-text-muted hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]">logout</span>
+<span class="text-sm font-medium">Log Out</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-full overflow-hidden relative">
+<!-- Top Header -->
+<header class="flex flex-col px-6 py-5 border-b border-border-dark bg-background-dark/95 backdrop-blur z-10">
+<div class="flex justify-between items-start mb-4">
+<div class="flex flex-col">
+<div class="flex items-center gap-2 mb-1">
+<a class="text-text-muted text-sm font-medium hover:text-white transition-colors" href="#">Home</a>
+<span class="text-text-muted text-sm font-medium">/</span>
+<span class="text-white text-sm font-medium">Inventario Vini</span>
+</div>
+<h1 class="text-white tracking-tight text-[32px] font-bold leading-tight">Inventario &amp; Modifica</h1>
+</div>
+<button class="flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary hover:bg-red-700 transition-colors text-white gap-2 text-sm font-bold">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>Nuovo Vino</span>
+</button>
+</div>
+</header>
+<!-- Split View Content -->
+<div class="flex flex-1 overflow-hidden">
+<!-- Left Panel: Inventory List -->
+<div class="w-1/3 min-w-[320px] max-w-[420px] flex flex-col border-r border-border-dark bg-surface-dark/30">
+<!-- Search & Filter -->
+<div class="p-4 flex flex-col gap-3 border-b border-border-dark">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-muted text-[20px]">search</span>
+<input class="w-full rounded-lg bg-surface-dark border border-border-dark py-2.5 pl-10 pr-4 text-sm text-white placeholder-text-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="Cerca vino, cantina..."/>
+</div>
+<div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+<button class="px-3 py-1 rounded-full bg-primary/20 text-primary border border-primary/20 text-xs font-medium whitespace-nowrap">Tutti</button>
+<button class="px-3 py-1 rounded-full bg-surface-dark border border-border-dark text-text-muted hover:text-white text-xs font-medium whitespace-nowrap">Rossi</button>
+<button class="px-3 py-1 rounded-full bg-surface-dark border border-border-dark text-text-muted hover:text-white text-xs font-medium whitespace-nowrap">Bianchi</button>
+<button class="px-3 py-1 rounded-full bg-surface-dark border border-border-dark text-text-muted hover:text-white text-xs font-medium whitespace-nowrap">Rosati</button>
+</div>
+</div>
+<!-- List Items -->
+<div class="flex-1 overflow-y-auto p-2 space-y-2">
+<!-- Item 1 (Active) -->
+<div class="flex items-center gap-3 p-3 rounded-lg bg-primary/10 border border-primary/30 cursor-pointer relative group">
+<div class="w-12 h-16 rounded bg-cover bg-center shrink-0 border border-border-dark" data-alt="Chianti Classico bottle label" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD0MUfkrDQ4rQrOQWzzUqQPxrfeTdY_0Qp2ij6ukWjGxDo10duF1aa8Z_rnGYxBVnKXxftK-q35jn1CYzYWSUTA0x5_ETDoqwHpTP3fpIlIzMO9WSKCkkZ3YvkGKigVG5h2nOHAtNLFo1Gv94YGw42ScjU5EWFu-VDAmmrO5FUIqPVfGw6A8ef1Bh0NXkN0zEV7m2qZasxJIj_PttDOkcExMY7DJud0kGzZdm0SoLmOtrKfsdMnBEcr1pf3Atgdpg1nxBbUCm16KF8v");'></div>
+<div class="flex flex-col min-w-0 flex-1">
+<h3 class="text-white text-sm font-semibold truncate">Chianti Classico Riserva</h3>
+<p class="text-text-muted text-xs truncate">Marchesi Antinori • 2018</p>
+<span class="inline-flex items-center gap-1 mt-1">
+<span class="size-2 rounded-full bg-green-500"></span>
+<span class="text-[10px] text-text-muted uppercase tracking-wider">Pubblicato</span>
+</span>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px] ml-auto">chevron_right</span>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center gap-3 p-3 rounded-lg hover:bg-surface-dark border border-transparent hover:border-border-dark cursor-pointer transition-colors">
+<div class="w-12 h-16 rounded bg-cover bg-center shrink-0 border border-border-dark opacity-80" data-alt="Barolo bottle label" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDrChNr21dceLUNVnmHrw7UKwRklEpUx0IuRxCfuBPmR2ETyCd5v17JA_XpO90XYq8SW2Eb5TDNK29iRy8mqx5fX05KlfZCtdcTK-D0jsiaYpQuqeE6xFoMzeR1tFesmT-1VMUt0v712OrVoQlkdOO77xN-2QKHncfEOi-0PORnIYgVfnyNaaY6rqMk63gxSdUJmE3dBH3oUmI555xwxUWiqQDFpuFIpNC4bOtUdw9PiF-RBfWI5RZLxCg8_OdgBjBb8DnZbwYu-zio");'></div>
+<div class="flex flex-col min-w-0 flex-1">
+<h3 class="text-white text-sm font-medium truncate">Barolo DOCG</h3>
+<p class="text-text-muted text-xs truncate">Giacomo Conterno • 2016</p>
+<span class="inline-flex items-center gap-1 mt-1">
+<span class="size-2 rounded-full bg-yellow-500"></span>
+<span class="text-[10px] text-text-muted uppercase tracking-wider">Bozza</span>
+</span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center gap-3 p-3 rounded-lg hover:bg-surface-dark border border-transparent hover:border-border-dark cursor-pointer transition-colors">
+<div class="w-12 h-16 rounded bg-cover bg-center shrink-0 border border-border-dark opacity-80" data-alt="Brunello di Montalcino bottle label" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBaCu2l0v9ueEn4V1Z5yEc2zG9rfYX9xIOyAnZ8fMwPiNyX6UiVgpsyIvPs-pHvdpUNMeU8gHdlzOcTXtrZMy6v3vjOVVg9fLK0HVMgmZ0oQhpfP1GIW_wdq8DjcEVL6wveiNycQOU5BP4PHz4MOw-otjcyvgbbaete9m8MAc70V3HAzoGyZjYb2pRbXM6uKd9-cKswr_Ji13w_aI_ryt94rj0ripzxVh7tap6U1v4Ak9LYJdYW_yGMfA2B452wv7799JHInp_s6l-o");'></div>
+<div class="flex flex-col min-w-0 flex-1">
+<h3 class="text-white text-sm font-medium truncate">Brunello di Montalcino</h3>
+<p class="text-text-muted text-xs truncate">Biondi-Santi • 2015</p>
+<span class="inline-flex items-center gap-1 mt-1">
+<span class="size-2 rounded-full bg-green-500"></span>
+<span class="text-[10px] text-text-muted uppercase tracking-wider">Pubblicato</span>
+</span>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="flex items-center gap-3 p-3 rounded-lg hover:bg-surface-dark border border-transparent hover:border-border-dark cursor-pointer transition-colors">
+<div class="w-12 h-16 rounded bg-cover bg-center shrink-0 border border-border-dark opacity-80" data-alt="Amarone della Valpolicella bottle label" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAnoQev4nQDVjg8kRwk7lONA8mThVc3yhUQGcM29UC4jVRLHoG3N2i3El9nfjosbm-xsNzicpHM55XbH1u9-x-PndtbP4JvsnEhUfb5lHgvz-bPZAAipZhrh_c0Mj2s1jXLo-nSNukzuxAyffqsOSrxX_gxd366PL75JlCdZIHH5heL7kcDjF8ZLL9UMQCglkp_WKmZDNEicCg0VQ7_FeOKIqZRFfMjz6XiN1Trnvq1SStlsIOCQF0bcbmwA3DLEMtngiBzdfMgR2Du");'></div>
+<div class="flex flex-col min-w-0 flex-1">
+<h3 class="text-white text-sm font-medium truncate">Amarone della Valpolicella</h3>
+<p class="text-text-muted text-xs truncate">Dal Forno Romano • 2013</p>
+<span class="inline-flex items-center gap-1 mt-1">
+<span class="size-2 rounded-full bg-green-500"></span>
+<span class="text-[10px] text-text-muted uppercase tracking-wider">Pubblicato</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Panel: Edit Form -->
+<div class="flex-1 overflow-y-auto bg-background-dark p-6 lg:p-10 scroll-smooth">
+<div class="max-w-4xl mx-auto space-y-8">
+<!-- Section: Header & Status -->
+<div class="flex justify-between items-center pb-6 border-b border-border-dark">
+<div>
+<h2 class="text-2xl font-bold text-white mb-1">Chianti Classico Riserva</h2>
+<p class="text-text-muted text-sm">ID: #WINE-8920 • Creato il 12 Ott 2023</p>
+</div>
+<div class="flex items-center gap-3">
+<label class="flex items-center gap-2 cursor-pointer">
+<span class="text-sm font-medium text-text-muted">Stato:</span>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-dark peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+<span class="ms-3 text-sm font-medium text-white">Pubblicato</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Section: Basic Details -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Image Upload -->
+<div class="col-span-12 md:col-span-4 lg:col-span-3">
+<label class="block text-white text-sm font-medium mb-2">Etichetta Vino</label>
+<div class="border-2 border-dashed border-border-dark hover:border-primary/50 transition-colors rounded-xl h-[340px] flex flex-col items-center justify-center bg-surface-dark relative overflow-hidden group cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center opacity-40 group-hover:opacity-20 transition-opacity" data-alt="Current wine label preview" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDRALV4LY2U4a0ltB6e4VwGgh8-fyqrzK3ImrEg1XWlGzrdZ1c-VHqQBLPY21zUfQKFzDlkJQr-NBm8lwx59l5am0-RODBAyRivjYS1EH7gKLjgZKk2C6gjiy_T2FPlPzbacffzO-Niy6DKhdHFgsHO54eZ6R2t_dTTvvPwl-RIUIA231umGXpe_ZM3eyY9cWo_9KwX8kRfvH11clm9e2t5a9e9hCIl-v6y7pd5h6VHHee4Ry1leJpUW7pllQd974dUTe4EUqw0xuDx");'></div>
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="bg-background-dark p-3 rounded-full">
+<span class="material-symbols-outlined text-primary text-[24px]">cloud_upload</span>
+</div>
+<span class="text-white text-xs font-medium">Cambia Immagine</span>
+<span class="text-text-muted text-[10px]">PNG, JPG fino a 5MB</span>
+</div>
+</div>
+</div>
+<!-- Form Fields -->
+<div class="col-span-12 md:col-span-8 lg:col-span-9 flex flex-col gap-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<label class="flex flex-col gap-2">
+<span class="text-white text-sm font-medium">Nome del Vino</span>
+<input class="w-full rounded-lg border border-border-dark bg-surface-dark px-4 py-3 text-white placeholder-text-muted focus:border-primary focus:ring-0 transition-colors" value="Chianti Classico Riserva"/>
+</label>
+<label class="flex flex-col gap-2">
+<span class="text-white text-sm font-medium">Cantina / Produttore</span>
+<input class="w-full rounded-lg border border-border-dark bg-surface-dark px-4 py-3 text-white placeholder-text-muted focus:border-primary focus:ring-0 transition-colors" value="Marchesi Antinori"/>
+</label>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<label class="flex flex-col gap-2">
+<span class="text-white text-sm font-medium">Annata</span>
+<input class="w-full rounded-lg border border-border-dark bg-surface-dark px-4 py-3 text-white placeholder-text-muted focus:border-primary focus:ring-0 transition-colors" type="number" value="2018"/>
+</label>
+<label class="flex flex-col gap-2">
+<span class="text-white text-sm font-medium">Alcol (%)</span>
+<input class="w-full rounded-lg border border-border-dark bg-surface-dark px-4 py-3 text-white placeholder-text-muted focus:border-primary focus:ring-0 transition-colors" type="text" value="13.5%"/>
+</label>
+<label class="flex flex-col gap-2">
+<span class="text-white text-sm font-medium">Prezzo (€)</span>
+<input class="w-full rounded-lg border border-border-dark bg-surface-dark px-4 py-3 text-white placeholder-text-muted focus:border-primary focus:ring-0 transition-colors" type="number" value="28.50"/>
+</label>
+<label class="flex flex-col gap-2">
+<span class="text-white text-sm font-medium">Formato (cl)</span>
+<select class="w-full rounded-lg border border-border-dark bg-surface-dark px-4 py-3 text-white focus:border-primary focus:ring-0 transition-colors">
+<option value="75">75cl</option>
+<option value="150">1.5L (Magnum)</option>
+<option value="375">37.5cl</option>
+</select>
+</label>
+</div>
+<label class="flex flex-col gap-2">
+<span class="text-white text-sm font-medium">Descrizione Breve</span>
+<textarea class="w-full rounded-lg border border-border-dark bg-surface-dark px-4 py-3 text-white placeholder-text-muted focus:border-primary focus:ring-0 transition-colors h-24 resize-none">Un classico toscano di grande eleganza e struttura. Colore rosso rubino intenso con riflessi granati.</textarea>
+</label>
+</div>
+</div>
+<!-- Section: Organoleptic Profile -->
+<div class="bg-surface-dark/30 rounded-xl p-6 border border-border-dark">
+<h3 class="text-lg font-bold text-white mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">equalizer</span>
+                            Profilo Organolettico (AI Input)
+                        </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+<!-- Slider 1 -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between text-sm text-text-muted mb-1">
+<span>Leggero</span>
+<span class="text-white font-medium">Corpo</span>
+<span>Strutturato</span>
+</div>
+<input class="w-full h-2 bg-surface-dark rounded-lg appearance-none cursor-pointer accent-primary" max="5" min="1" type="range" value="4"/>
+</div>
+<!-- Slider 2 -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between text-sm text-text-muted mb-1">
+<span>Morbido</span>
+<span class="text-white font-medium">Acidità</span>
+<span>Fresco</span>
+</div>
+<input class="w-full h-2 bg-surface-dark rounded-lg appearance-none cursor-pointer accent-primary" max="5" min="1" type="range" value="3"/>
+</div>
+<!-- Slider 3 -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between text-sm text-text-muted mb-1">
+<span>Poco Tannico</span>
+<span class="text-white font-medium">Tannino</span>
+<span>Astringente</span>
+</div>
+<input class="w-full h-2 bg-surface-dark rounded-lg appearance-none cursor-pointer accent-primary" max="5" min="1" type="range" value="4"/>
+</div>
+<!-- Slider 4 -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between text-sm text-text-muted mb-1">
+<span>Secco</span>
+<span class="text-white font-medium">Dolcezza</span>
+<span>Dolce</span>
+</div>
+<input class="w-full h-2 bg-surface-dark rounded-lg appearance-none cursor-pointer accent-primary" max="5" min="1" type="range" value="1"/>
+</div>
+</div>
+</div>
+<!-- Section: Tasting Notes -->
+<div class="space-y-4">
+<h3 class="text-lg font-bold text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">local_offer</span>
+                            Note di Degustazione
+                        </h3>
+<p class="text-sm text-text-muted">Aggiungi tag per aiutare l'AI a suggerire abbinamenti migliori.</p>
+<div class="p-4 rounded-xl border border-border-dark bg-surface-dark flex flex-wrap gap-2 items-center">
+<!-- Existing Tags -->
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/20 text-primary border border-primary/20 text-sm font-medium">
+                                Ciliegia
+                                <button class="hover:text-white transition-colors"><span class="material-symbols-outlined text-[16px]">close</span></button>
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/20 text-primary border border-primary/20 text-sm font-medium">
+                                Tabacco
+                                <button class="hover:text-white transition-colors"><span class="material-symbols-outlined text-[16px]">close</span></button>
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/20 text-primary border border-primary/20 text-sm font-medium">
+                                Cuoio
+                                <button class="hover:text-white transition-colors"><span class="material-symbols-outlined text-[16px]">close</span></button>
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/20 text-primary border border-primary/20 text-sm font-medium">
+                                Viola
+                                <button class="hover:text-white transition-colors"><span class="material-symbols-outlined text-[16px]">close</span></button>
+</span>
+<!-- Add Tag Input -->
+<input class="bg-transparent border-none text-white placeholder-text-muted focus:ring-0 text-sm min-w-[120px]" placeholder="+ Aggiungi nota..." type="text"/>
+</div>
+<!-- Suggested Tags -->
+<div class="flex gap-2 flex-wrap">
+<span class="text-xs text-text-muted py-1">Suggeriti:</span>
+<button class="text-xs text-white px-2 py-1 rounded border border-border-dark hover:bg-border-dark transition-colors">+ Spezie</button>
+<button class="text-xs text-white px-2 py-1 rounded border border-border-dark hover:bg-border-dark transition-colors">+ Vaniglia</button>
+<button class="text-xs text-white px-2 py-1 rounded border border-border-dark hover:bg-border-dark transition-colors">+ Prugna</button>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="flex items-center justify-end gap-4 pt-8 pb-10 border-t border-border-dark">
+<button class="px-6 py-3 rounded-lg text-text-muted font-bold text-sm hover:bg-surface-dark hover:text-white transition-colors border border-transparent hover:border-border-dark">
+                            Elimina Vino
+                        </button>
+<button class="flex items-center gap-2 px-8 py-3 rounded-lg bg-primary text-white font-bold text-sm hover:bg-red-700 shadow-lg shadow-primary/20 transition-all transform active:scale-95">
+<span class="material-symbols-outlined text-[20px]">save</span>
+                            Salva Modifiche
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html class="dark" lang="it"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Selezione Vino - Cantina Fregnan</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#981e32", 
+                        "accent": "#d4af37", 
+                        "background-light": "#ffffff",
+                        "background-dark": "#121212",
+                        "card-dark": "#1c1c1c",
+                        "text-muted": "#9ca3af",
+                    },
+                    fontFamily: {
+                        "sans": ["Lato", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "2px",
+                        "lg": "4px",
+                        "xl": "6px",
+                    },
+                },
+            },
+        }
+    </script>
+<style>::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121212; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333; 
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #981e32; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-sans min-h-screen flex flex-col selection:bg-primary selection:text-white">
+<header class="sticky top-0 z-50 w-full border-b border-white/5 bg-background-dark/95 backdrop-blur-md px-6 py-4 lg:px-12">
+<div class="mx-auto flex max-w-7xl items-center justify-between">
+<div class="flex items-center gap-4 text-white">
+<div class="flex items-center justify-center text-accent">
+<svg fill="none" height="32" viewBox="0 0 48 48" width="32" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z" fill="currentColor"></path>
+</svg>
+</div>
+<div class="flex flex-col">
+<h2 class="text-2xl font-serif font-bold tracking-wide uppercase text-white leading-none">Cantina Fregnan</h2>
+<span class="text-[10px] tracking-[0.2em] text-accent uppercase font-medium">Selezione Vini</span>
+</div>
+</div>
+<div class="hidden flex-1 items-center justify-end gap-8 md:flex">
+<nav class="flex items-center gap-8">
+<a class="text-sm font-medium text-white/80 transition-colors hover:text-accent font-sans uppercase tracking-widest text-xs" href="#">Home</a>
+<a class="text-sm font-medium text-white/80 transition-colors hover:text-accent font-sans uppercase tracking-widest text-xs" href="#">La Cantina</a>
+<a class="text-sm font-medium text-white/80 transition-colors hover:text-accent font-sans uppercase tracking-widest text-xs" href="#">Vini</a>
+<a class="text-sm font-medium text-white/80 transition-colors hover:text-accent font-sans uppercase tracking-widest text-xs" href="#">Profilo</a>
+</nav>
+<button class="flex h-10 items-center justify-center border border-white/20 px-6 text-xs font-bold uppercase tracking-widest text-white transition-all hover:border-primary hover:bg-primary hover:text-white">
+                Log Out
+            </button>
+</div>
+<button class="text-white md:hidden">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<main class="flex-grow px-4 pb-12 pt-10 lg:px-12 bg-background-dark">
+<div class="mx-auto flex max-w-7xl flex-col gap-10">
+<div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between border-b border-white/10 pb-8">
+<div class="max-w-2xl space-y-4">
+<h1 class="text-4xl font-serif font-medium italic leading-tight text-white md:text-6xl">
+                    Scegli il tuo <span class="text-primary not-italic font-bold">Vino</span>
+</h1>
+<p class="text-lg text-text-muted font-light max-w-lg">
+                    Seleziona una bottiglia dalla nostra cantina per scoprire abbinamenti culinari unici generati dall'intelligenza artificiale.
+                </p>
+</div>
+<div class="hidden md:block text-right">
+<span class="material-symbols-outlined text-4xl text-white/5">wine_bar</span>
+</div>
+</div>
+<div class="sticky top-[85px] z-40 -mx-4 border-y border-white/5 bg-background-dark/95 backdrop-blur-xl px-4 py-4 md:mx-0 md:rounded-sm md:border md:bg-card-dark/50">
+<div class="flex flex-col gap-4 md:flex-row md:items-center">
+<div class="relative w-full md:max-w-md group">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+<span class="material-symbols-outlined text-text-muted group-focus-within:text-accent transition-colors">search</span>
+</div>
+<input class="block w-full rounded-sm border border-white/10 bg-black/20 py-3 pl-10 pr-4 text-white placeholder-text-muted focus:border-accent focus:ring-0 focus:bg-black/40 transition-all font-light" placeholder="Cerca per nome, regione o vitigno..." type="text"/>
+</div>
+<div class="flex flex-1 gap-3 overflow-x-auto pb-2 md:justify-end md:pb-0 no-scrollbar">
+<button class="flex shrink-0 items-center gap-2 rounded-sm bg-primary px-5 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-lg shadow-primary/20 transition-all hover:bg-primary/90">
+<span>Tutti</span>
+</button>
+<button class="flex shrink-0 items-center gap-2 rounded-sm border border-white/10 bg-transparent px-5 py-2 text-xs font-bold uppercase tracking-wider text-white transition-all hover:border-accent hover:text-accent">
+<span>Rossi</span>
+</button>
+<button class="flex shrink-0 items-center gap-2 rounded-sm border border-white/10 bg-transparent px-5 py-2 text-xs font-bold uppercase tracking-wider text-white transition-all hover:border-accent hover:text-accent">
+<span>Bianchi</span>
+</button>
+<button class="flex shrink-0 items-center gap-2 rounded-sm border border-white/10 bg-transparent px-5 py-2 text-xs font-bold uppercase tracking-wider text-white transition-all hover:border-accent hover:text-accent">
+<span>Bollicine</span>
+</button>
+<button class="flex shrink-0 items-center gap-2 rounded-sm border border-white/10 bg-transparent px-5 py-2 text-xs font-bold uppercase tracking-wider text-white transition-all hover:border-accent hover:text-accent">
+<span>Dessert</span>
+</button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+<div class="group relative flex flex-col overflow-hidden bg-card-dark transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/5 border border-white/5 hover:border-accent/30">
+<div class="relative aspect-[3/4] overflow-hidden bg-[#151515]">
+<div class="absolute right-3 top-3 z-10 flex items-center gap-1 bg-primary/90 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white backdrop-blur-md shadow-lg">
+                         AI Ready
+                    </div>
+<div class="absolute inset-0 z-0 bg-gradient-to-t from-card-dark via-transparent to-transparent opacity-80"></div>
+<img alt="Bottle of Chianti Classico wine" class="h-full w-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-100 mix-blend-overlay md:mix-blend-normal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0xmKS8EoiGZblGTxoG4WDqpezbVEbNC4q3F1NyvjCjy2am9ZWA3yjwJ_FkQChAZYgDFaK8WksIHrlGGPlOEUQQfnolTxYBM8DeSJGaY3u1KwehwPjMibnSDe89Ysr-e841EBU8uHW6WM4TAnnUYfBqw_w6FY0bP8vETwH-TqPbSa1L1rIkKKGzqsXY_Ma3_YHnVj8PIOlnCh6syYj2C0HMZUycMFbLib-cG5TQvGMzYO6xwJH3owPJJdn01LvDclNxENEgwGojGT8"/>
+</div>
+<div class="flex flex-1 flex-col p-6 border-t border-white/5">
+<div class="mb-4 flex flex-wrap gap-2">
+<span class="border border-white/10 px-2 py-1 text-[9px] uppercase tracking-widest text-text-muted">Toscana</span>
+<span class="border border-white/10 px-2 py-1 text-[9px] uppercase tracking-widest text-text-muted">Sangiovese</span>
+</div>
+<h3 class="mb-2 text-2xl font-serif text-white group-hover:text-accent transition-colors">Chianti Classico Riserva 2018</h3>
+<p class="mb-6 text-sm leading-relaxed text-text-muted font-light line-clamp-2">Corposo, affinato in botte, note di ciliegia con sentori di cuoio e spezie di tabacco.</p>
+<button class="mt-auto flex w-full items-center justify-center gap-3 border border-primary/50 bg-transparent py-3 text-xs font-bold uppercase tracking-widest text-white transition-all group-hover:bg-primary group-hover:border-primary group-hover:text-white">
+<span class="material-symbols-outlined text-[16px]">restaurant_menu</span>
+                        Abbinamento
+                    </button>
+</div>
+</div>
+<div class="group relative flex flex-col overflow-hidden bg-card-dark transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/5 border border-white/5 hover:border-accent/30">
+<div class="relative aspect-[3/4] overflow-hidden bg-[#151515]">
+<div class="absolute right-3 top-3 z-10 flex items-center gap-1 bg-primary/90 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white backdrop-blur-md shadow-lg">
+                         AI Ready
+                    </div>
+<div class="absolute inset-0 z-0 bg-gradient-to-t from-card-dark via-transparent to-transparent opacity-80"></div>
+<img alt="Napa Valley Chardonnay" class="h-full w-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtC2RBeWMlZbgqWPgVBhAERYJ8_omNOPWTgTgxWI8azREAPkqxfBGWLPI5oJ_mN8ejGslL6kNEUUo6oyucvbw8FTyKznzIs_yUZxESVdGdOojwR6Dn1sCF-7IOtKr6gSWQGAXyLU-ymvOBewtk1Gw_7xi9vsY4rGOq3Em_3PTLp1Wtt0A9eROXa-12EgNdhHXkNH1UgLGYw21CsubwE6mcHvwoMQX7esLE9YoakYn-jmvknhzBanxt8Iks2B25aH_vXte81wliGySK"/>
+</div>
+<div class="flex flex-1 flex-col p-6 border-t border-white/5">
+<div class="mb-4 flex flex-wrap gap-2">
+<span class="border border-white/10 px-2 py-1 text-[9px] uppercase tracking-widest text-text-muted">California</span>
+<span class="border border-white/10 px-2 py-1 text-[9px] uppercase tracking-widest text-text-muted">Chardonnay</span>
+</div>
+<h3 class="mb-2 text-2xl font-serif text-white group-hover:text-accent transition-colors">Napa Valley Chardonnay 2020</h3>
+<p class="mb-6 text-sm leading-relaxed text-text-muted font-light line-clamp-2">Ricco e burroso con vibrante acidità, note di mela e mandorla tostata.</p>
+<button class="mt-auto flex w-full items-center justify-center gap-3 border border-primary/50 bg-transparent py-3 text-xs font-bold uppercase tracking-widest text-white transition-all group-hover:bg-primary group-hover:border-primary group-hover:text-white">
+<span class="material-symbols-outlined text-[16px]">restaurant_menu</span>
+                        Abbinamento
+                    </button>
+</div>
+</div>
+<div class="group relative flex flex-col overflow-hidden bg-card-dark transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/5 border border-white/5 hover:border-accent/30">
+<div class="relative aspect-[3/4] overflow-hidden bg-[#151515]">
+<div class="absolute right-3 top-3 z-10 flex items-center gap-1 bg-primary/90 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white backdrop-blur-md shadow-lg">
+                         AI Ready
+                    </div>
+<div class="absolute inset-0 z-0 bg-gradient-to-t from-card-dark via-transparent to-transparent opacity-80"></div>
+<img alt="Burgundy Pinot Noir" class="h-full w-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBk7iG4RNnxtwwhKdHTYU0efhmf9nJ2J5RyP-TVFMOui1vWam88iTc4Pr0TyC8lK0jf0xSEnhgwL3PzW-HAb-zpCU8Rr_fOWyEjpJxjW3TXC2PDERzze9vO43iSatgp-WtquBTfUXD5iVFKEpsDYYrXWsCUcUEQy1Ou6vmzJQ5r7QkLSb7J7sorUsWdv391kzw6bpSa0gKpy24Fr_0Og3DLHHITOXHzQfR25ZBuzKOD-ZiBBEzQzGpEZVkfk6SxeHKAoa7GV_T-9-Sz"/>
+</div>
+<div class="flex flex-1 flex-col p-6 border-t border-white/5">
+<div class="mb-4 flex flex-wrap gap-2">
+<span class="border border-white/10 px-2 py-1 text-[9px] uppercase tracking-widest text-text-muted">Borgogna</span>
+<span class="border border-white/10 px-2 py-1 text-[9px] uppercase tracking-widest text-text-muted">Pinot Nero</span>
+</div>
+<h3 class="mb-2 text-2xl font-serif text-white group-hover:text-accent transition-colors">Burgundy Pinot Noir 2019</h3>
+<p class="mb-6 text-sm leading-relaxed text-text-muted font-light line-clamp-2">Elegante e terroso con delicati sapori di frutti rossi e tannini setosi.</p>
+<button class="mt-auto flex w-full items-center justify-center gap-3 border border-primary/50 bg-transparent py-3 text-xs font-bold uppercase tracking-widest text-white transition-all group-hover:bg-primary group-hover:border-primary group-hover:text-white">
+<span class="material-symbols-outlined text-[16px]">restaurant_menu</span>
+                        Abbinamento
+                    </button>
+</div>
+</div>
+<div class="group relative flex flex-col overflow-hidden bg-card-dark transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/5 border border-white/5 hover:border-accent/30">
+<div class="relative aspect-[3/4] overflow-hidden bg-[#151515]">
+<div class="absolute right-3 top-3 z-10 flex items-center gap-1 bg-primary/90 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white backdrop-blur-md shadow-lg">
+                         AI Ready
+                    </div>
+<div class="absolute inset-0 z-0 bg-gradient-to-t from-card-dark via-transparent to-transparent opacity-80"></div>
+<img alt="Prosecco" class="h-full w-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByYOR8vBPmj_mt2T6ZjRh7h20CSEEfdDeW9mm9Y0qCMItsQaXIKWCkwzDMHgSGUvHjj0ymUd_efsHxqpy_zB_dV3HfGqnQOho5AGic5jxIWSFAtzwv1ulTQ2cX4zFwTeVSlc1hdhWGv614dfnef6bUstFj2sCNs7xyQbnPS4--v9Qg065KTOuqwRlHkmrWsZFyHTmu4xHaHQaF8rykEcmvsw279wF1SvWbuYBRiLUnRbTuyYei3w4wYkY7WqdDUH_eNCzl5dTHy4hj"/>
+</div>
+<div class="flex flex-1 flex-col p-6 border-t border-white/5">
+<div class="mb-4 flex flex-wrap gap-2">
+<span class="border border-white/10 px-2 py-1 text-[9px] uppercase tracking-widest text-text-muted">Veneto</span>
+<span class="border border-white/10 px-2 py-1 text-[9px] uppercase tracking-widest text-text-muted">Glera</span>
+</div>
+<h3 class="mb-2 text-2xl font-serif text-white group-hover:text-accent transition-colors">Valdobbiadene Prosecco</h3>
+<p class="mb-6 text-sm leading-relaxed text-text-muted font-light line-clamp-2">Vino frizzante fresco e aromatico con note di pera, mela verde e fiori bianchi.</p>
+<button class="mt-auto flex w-full items-center justify-center gap-3 border border-primary/50 bg-transparent py-3 text-xs font-bold uppercase tracking-widest text-white transition-all group-hover:bg-primary group-hover:border-primary group-hover:text-white">
+<span class="material-symbols-outlined text-[16px]">restaurant_menu</span>
+                        Abbinamento
+                    </button>
+</div>
+</div>
+<div class="group relative flex flex-col overflow-hidden bg-card-dark transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/5 border border-white/5 hover:border-accent/30">
+<div class="relative aspect-[3/4] overflow-hidden bg-[#151515]">
+<div class="absolute right-3 top-3 z-10 flex items-center gap-1 bg-primary/90 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white backdrop-blur-md shadow-lg">
+                         AI Ready
+                    </div>
+<div class="absolute inset-0 z-0 bg-gradient-to-t from-card-dark via-transparent to-transparent opacity-80"></div>
+<img alt="Sauvignon Blanc" class="h-full w-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKITj2NWkOKEuRkjxhl2GE1LsuuVBlvJlL-KsYiI1GZzsohJN0aN86h8TyknOXUMQ5r4dkAwrfwVtBDycbl8IFpIVmjvk_hggmsMx8_yVCBxoxdagfth_wMF6fjkcsfKHTO5q8gwaXbM-XoN4uOxeXFgknmyV2_Q8wuWVmKh0oVoOk2eACOtW3MhwH3jDFgvgJPoL5nlkhvTbJ8G4gDpDqtAjyjrX8HmDOsJgz3QVilwOiDhrh5QgNMDfdqCYKbA8c_-5T7oMSg_wp"/>
+</div>
+<div class="flex flex-1 flex-col p-6 border-t border-white/5">
+<div class="mb-4 flex flex-wrap gap-2">
+<span class="border border-white/10 px-2 py-1 text-[9px] uppercase tracking-widest text-text-muted">Nuova Zelanda</span>
+<span class="border border-white/10 px-2 py-1 text-[9px] uppercase tracking-widest text-text-muted">Sauvignon</span>
+</div>
+<h3 class="mb-2 text-2xl font-serif text-white group-hover:text-accent transition-colors">Marlborough Sauvignon Blanc</h3>
+<p class="mb-6 text-sm leading-relaxed text-text-muted font-light line-clamp-2">Vivace e intenso con aromi di frutto della passione, uva spina e erba fresca.</p>
+<button class="mt-auto flex w-full items-center justify-center gap-3 border border-primary/50 bg-transparent py-3 text-xs font-bold uppercase tracking-widest text-white transition-all group-hover:bg-primary group-hover:border-primary group-hover:text-white">
+<span class="material-symbols-outlined text-[16px]">restaurant_menu</span>
+                        Abbinamento
+                    </button>
+</div>
+</div>
+<div class="group relative flex flex-col overflow-hidden bg-card-dark transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/5 border border-white/5 hover:border-accent/30">
+<div class="relative aspect-[3/4] overflow-hidden bg-[#151515]">
+<div class="absolute right-3 top-3 z-10 flex items-center gap-1 bg-primary/90 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white backdrop-blur-md shadow-lg">
+                         AI Ready
+                    </div>
+<div class="absolute inset-0 z-0 bg-gradient-to-t from-card-dark via-transparent to-transparent opacity-80"></div>
+<img alt="Bordeaux Merlot" class="h-full w-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCarsU3_bNcf-e6KpHQX9_DRyAqn5E9u-Jv-gXoFsm3S5weCYh6cSCLkn2zH1LMQehuPQy8emNlXfMbn8r8C9C8Yav8NIFbWPgIrYc-pD6IjURTyJEYYeIE3uNeKQtlxMli-Bz60eiYsGT4PlXxk3tmDaFJS9UQhfvXBH9cwgiPceweoq_UB3PpDWDUKYfCRUZwvtt-7Vt3xuNE6JJ4ZjrCvPTvxmbNko432ZdGvn2QohdWZ__0fMObNw4spMbRzTXobUkDV9nYug8c"/>
+</div>
+<div class="flex flex-1 flex-col p-6 border-t border-white/5">
+<div class="mb-4 flex flex-wrap gap-2">
+<span class="border border-white/10 px-2 py-1 text-[9px] uppercase tracking-widest text-text-muted">Bordeaux</span>
+<span class="border border-white/10 px-2 py-1 text-[9px] uppercase tracking-widest text-text-muted">Merlot Blend</span>
+</div>
+<h3 class="mb-2 text-2xl font-serif text-white group-hover:text-accent transition-colors">Bordeaux Merlot Blend</h3>
+<p class="mb-6 text-sm leading-relaxed text-text-muted font-light line-clamp-2">Morbido e rotondo con prugna, amarena e spezie sottili di vaniglia.</p>
+<button class="mt-auto flex w-full items-center justify-center gap-3 border border-primary/50 bg-transparent py-3 text-xs font-bold uppercase tracking-widest text-white transition-all group-hover:bg-primary group-hover:border-primary group-hover:text-white">
+<span class="material-symbols-outlined text-[16px]">restaurant_menu</span>
+                        Abbinamento
+                    </button>
+</div>
+</div>
+<div class="group relative flex flex-col overflow-hidden bg-card-dark transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/5 border border-white/5 hover:border-accent/30">
+<div class="relative aspect-[3/4] overflow-hidden bg-[#151515]">
+<div class="absolute right-3 top-3 z-10 flex items-center gap-1 bg-primary/90 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white backdrop-blur-md shadow-lg">
+                         AI Ready
+                    </div>
+<div class="absolute inset-0 z-0 bg-gradient-to-t from-card-dark via-transparent to-transparent opacity-80"></div>
+<img alt="Provence Rosé" class="h-full w-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEMziranausLil-LBEDSqnFUQoFxKzjRSstHkrMZZQNlrFzhFpqWVRTeVp69QYIsowAiPWBtGV2i0Y88Fd1KEaJuiT_PpiX12cMceVirotKBnFEekDDymHpDyouGrjnQz7I0gmzNhX2KUjoNN99EIUHwFpem4aCOfc2DWDy2J3WVrD_Nb4Tt8mmKnBKVhnPXQwduGKD9BodloCcF6piRlUS1elmUkdr9VPZ3LxDm6ye1B0g5bYZgz0B0YaV3GJyvq60jB3XDdDXyTv"/>
+</div>
+<div class="flex flex-1 flex-col p-6 border-t border-white/5">
+<div class="mb-4 flex flex-wrap gap-2">
+<span class="border border-white/10 px-2 py-1 text-[9px] uppercase tracking-widest text-text-muted">Provenza</span>
+<span class="border border-white/10 px-2 py-1 text-[9px] uppercase tracking-widest text-text-muted">Rosé Blend</span>
+</div>
+<h3 class="mb-2 text-2xl font-serif text-white group-hover:text-accent transition-colors">Provence Rosé</h3>
+<p class="mb-6 text-sm leading-relaxed text-text-muted font-light line-clamp-2">Secco e rinfrescante con fragola, scorza di agrumi e sfumature minerali.</p>
+<button class="mt-auto flex w-full items-center justify-center gap-3 border border-primary/50 bg-transparent py-3 text-xs font-bold uppercase tracking-widest text-white transition-all group-hover:bg-primary group-hover:border-primary group-hover:text-white">
+<span class="material-symbols-outlined text-[16px]">restaurant_menu</span>
+                        Abbinamento
+                    </button>
+</div>
+</div>
+<div class="group relative flex flex-col overflow-hidden bg-card-dark transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/5 border border-white/5 hover:border-accent/30">
+<div class="relative aspect-[3/4] overflow-hidden bg-[#151515]">
+<div class="absolute right-3 top-3 z-10 flex items-center gap-1 bg-primary/90 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white backdrop-blur-md shadow-lg">
+                         AI Ready
+                    </div>
+<div class="absolute inset-0 z-0 bg-gradient-to-t from-card-dark via-transparent to-transparent opacity-80"></div>
+<img alt="Cabernet Sauvignon" class="h-full w-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwqwtx1KiNdYyB6YKOO1Hm75WH1pCo-bMF7SfUTwi4e_sJKhk5qwo74SaiyQukXMd1wdyqikmwMJ5Nk_a_G2aII3tthi4X72-B-91oa6C9cUi0A9x4SkzLxBsIao7VcbvI8G0BU_OAMLZIFSMlG09ev8Ku1OcWCrbtOUxqyaqFdghs576_-OvIEgK8PHinml1qejvy_KtFdabwBaWKuk1RnwwZblPCg8Y0P4UUpIb4TErqFg33Qlnbv4c2KycJ8pVo2AljeGRN5iex"/>
+</div>
+<div class="flex flex-1 flex-col p-6 border-t border-white/5">
+<div class="mb-4 flex flex-wrap gap-2">
+<span class="border border-white/10 px-2 py-1 text-[9px] uppercase tracking-widest text-text-muted">California</span>
+<span class="border border-white/10 px-2 py-1 text-[9px] uppercase tracking-widest text-text-muted">Cabernet</span>
+</div>
+<h3 class="mb-2 text-2xl font-serif text-white group-hover:text-accent transition-colors">Cabernet Sauvignon</h3>
+<p class="mb-6 text-sm leading-relaxed text-text-muted font-light line-clamp-2">Tannini audaci con note di mora, cioccolato fondente e cedro.</p>
+<button class="mt-auto flex w-full items-center justify-center gap-3 border border-primary/50 bg-transparent py-3 text-xs font-bold uppercase tracking-widest text-white transition-all group-hover:bg-primary group-hover:border-primary group-hover:text-white">
+<span class="material-symbols-outlined text-[16px]">restaurant_menu</span>
+                        Abbinamento
+                    </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="mt-auto border-t border-white/5 bg-background-dark py-12 text-center text-xs font-light text-text-muted uppercase tracking-widest">
+<div class="flex justify-center gap-6 mb-8">
+<a class="hover:text-accent transition-colors" href="#">La Cantina</a>
+<a class="hover:text-accent transition-colors" href="#">Vigneti</a>
+<a class="hover:text-accent transition-colors" href="#">Contatti</a>
+<a class="hover:text-accent transition-colors" href="#">Privacy</a>
+</div>
+<p>© 2024 Cantina Fregnan. Bevete responsabilmente.</p>
+</footer>
+
+</body></html>

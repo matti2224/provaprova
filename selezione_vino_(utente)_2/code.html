@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Selezione Vino - Wine Selection</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e21235",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221013",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Scrollbar for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #221013; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3f2e32; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #e21235; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display min-h-screen flex flex-col selection:bg-primary selection:text-white">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 w-full border-b border-white/10 bg-background-dark/80 backdrop-blur-md px-6 py-4 lg:px-12">
+<div class="mx-auto flex max-w-7xl items-center justify-between">
+<!-- Brand -->
+<div class="flex items-center gap-3 text-white">
+<div class="flex h-8 w-8 items-center justify-center rounded bg-primary/20 text-primary">
+<svg fill="none" height="24" viewbox="0 0 48 48" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-xl font-bold tracking-tight">Selezione Vino</h2>
+</div>
+<!-- Desktop Nav -->
+<div class="hidden flex-1 items-center justify-end gap-8 md:flex">
+<nav class="flex items-center gap-6">
+<a class="text-sm font-medium text-white transition-colors hover:text-primary" href="#">Home</a>
+<a class="text-sm font-medium text-white transition-colors hover:text-primary" href="#">My Cellar</a>
+<a class="text-sm font-medium text-white transition-colors hover:text-primary" href="#">History</a>
+<a class="text-sm font-medium text-white transition-colors hover:text-primary" href="#">Profile</a>
+</nav>
+<button class="flex h-9 items-center justify-center rounded-lg bg-primary px-5 text-sm font-bold text-white transition-transform hover:scale-105 active:scale-95">
+                    Log Out
+                </button>
+</div>
+<!-- Mobile Menu Icon -->
+<button class="text-white md:hidden">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<!-- Main Layout -->
+<main class="flex-grow px-4 pb-12 pt-8 lg:px-12">
+<div class="mx-auto flex max-w-7xl flex-col gap-8">
+<!-- Page Heading & Intro -->
+<div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+<div class="max-w-2xl space-y-2">
+<h1 class="text-3xl font-black leading-tight tracking-tight text-white md:text-5xl">Select a Wine for Pairing</h1>
+<p class="text-lg text-[#b99da1]">Choose a bottle from your collection or our database to generate AI-powered culinary matches.</p>
+</div>
+</div>
+<!-- Search & Filters Bar -->
+<div class="sticky top-[80px] z-40 -mx-4 border-b border-white/5 bg-background-dark/95 backdrop-blur-xl px-4 py-4 md:mx-0 md:rounded-xl md:border md:bg-white/5">
+<div class="flex flex-col gap-4 md:flex-row md:items-center">
+<!-- Search Input -->
+<div class="relative w-full md:max-w-md">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+<span class="material-symbols-outlined text-[#b99da1]">search</span>
+</div>
+<input class="block w-full rounded-lg border-0 bg-black/20 py-3 pl-10 pr-4 text-white placeholder-[#b99da1] focus:ring-2 focus:ring-primary focus:ring-inset" placeholder="Search by name, region, or grape..." type="text"/>
+</div>
+<!-- Filter Chips -->
+<div class="flex flex-1 gap-2 overflow-x-auto pb-2 md:justify-end md:pb-0 no-scrollbar">
+<!-- Active Chip -->
+<button class="flex shrink-0 items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-white shadow-lg shadow-primary/20 transition-all hover:bg-primary/90">
+<span>All Wines</span>
+</button>
+<!-- Inactive Chips -->
+<button class="flex shrink-0 items-center gap-2 rounded-full bg-white/5 px-4 py-2 text-sm font-medium text-white transition-all hover:bg-white/10 hover:text-white">
+<span>Reds</span>
+</button>
+<button class="flex shrink-0 items-center gap-2 rounded-full bg-white/5 px-4 py-2 text-sm font-medium text-white transition-all hover:bg-white/10 hover:text-white">
+<span>Whites</span>
+</button>
+<button class="flex shrink-0 items-center gap-2 rounded-full bg-white/5 px-4 py-2 text-sm font-medium text-white transition-all hover:bg-white/10 hover:text-white">
+<span>Sparkling</span>
+</button>
+<button class="flex shrink-0 items-center gap-2 rounded-full bg-white/5 px-4 py-2 text-sm font-medium text-white transition-all hover:bg-white/10 hover:text-white">
+<span>Dessert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Wine Grid -->
+<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+<!-- Card 1 -->
+<div class="group relative flex flex-col overflow-hidden rounded-xl border border-white/5 bg-white/5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10">
+<div class="relative aspect-[3/4] overflow-hidden bg-[#2a1d1f]">
+<div class="absolute right-3 top-3 z-10 flex items-center gap-1 rounded-full bg-black/60 px-2 py-1 text-xs font-bold text-white backdrop-blur-md">
+<span class="material-symbols-outlined text-sm text-primary">smart_toy</span> AI Ready
+                        </div>
+<!-- Gradient Overlay -->
+<div class="absolute inset-0 z-0 bg-gradient-to-t from-[#221013] via-transparent to-transparent opacity-60"></div>
+<img alt="Bottle of Chianti Classico wine on a dark table" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0xmKS8EoiGZblGTxoG4WDqpezbVEbNC4q3F1NyvjCjy2am9ZWA3yjwJ_FkQChAZYgDFaK8WksIHrlGGPlOEUQQfnolTxYBM8DeSJGaY3u1KwehwPjMibnSDe89Ysr-e841EBU8uHW6WM4TAnnUYfBqw_w6FY0bP8vETwH-TqPbSa1L1rIkKKGzqsXY_Ma3_YHnVj8PIOlnCh6syYj2C0HMZUycMFbLib-cG5TQvGMzYO6xwJH3owPJJdn01LvDclNxENEgwGojGT8"/>
+</div>
+<div class="flex flex-1 flex-col p-5">
+<div class="mb-3 flex flex-wrap gap-2">
+<span class="rounded bg-white/10 px-2 py-1 text-[10px] uppercase tracking-wider text-white/70">Tuscany</span>
+<span class="rounded bg-white/10 px-2 py-1 text-[10px] uppercase tracking-wider text-white/70">Sangiovese</span>
+</div>
+<h3 class="mb-1 text-xl font-bold text-white">Chianti Classico Riserva 2018</h3>
+<p class="mb-6 text-sm leading-relaxed text-[#b99da1] line-clamp-2">Full-bodied, oaked, cherry notes with hints of leather and tobacco spice.</p>
+<button class="mt-auto flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-3 text-sm font-bold text-white transition-all hover:bg-red-700 hover:shadow-lg hover:shadow-primary/25">
+<span class="material-symbols-outlined text-[18px]">restaurant_menu</span>
+                            Generate Pairing
+                        </button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group relative flex flex-col overflow-hidden rounded-xl border border-white/5 bg-white/5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10">
+<div class="relative aspect-[3/4] overflow-hidden bg-[#2a1d1f]">
+<div class="absolute right-3 top-3 z-10 flex items-center gap-1 rounded-full bg-black/60 px-2 py-1 text-xs font-bold text-white backdrop-blur-md">
+<span class="material-symbols-outlined text-sm text-primary">smart_toy</span> AI Ready
+                        </div>
+<div class="absolute inset-0 z-0 bg-gradient-to-t from-[#221013] via-transparent to-transparent opacity-60"></div>
+<img alt="Close up of a Chardonnay wine bottle" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtC2RBeWMlZbgqWPgVBhAERYJ8_omNOPWTgTgxWI8azREAPkqxfBGWLPI5oJ_mN8ejGslL6kNEUUo6oyucvbw8FTyKznzIs_yUZxESVdGdOojwR6Dn1sCF-7IOtKr6gSWQGAXyLU-ymvOBewtk1Gw_7xi9vsY4rGOq3Em_3PTLp1Wtt0A9eROXa-12EgNdhHXkNH1UgLGYw21CsubwE6mcHvwoMQX7esLE9YoakYn-jmvknhzBanxt8Iks2B25aH_vXte81wliGySK"/>
+</div>
+<div class="flex flex-1 flex-col p-5">
+<div class="mb-3 flex flex-wrap gap-2">
+<span class="rounded bg-white/10 px-2 py-1 text-[10px] uppercase tracking-wider text-white/70">California</span>
+<span class="rounded bg-white/10 px-2 py-1 text-[10px] uppercase tracking-wider text-white/70">Chardonnay</span>
+</div>
+<h3 class="mb-1 text-xl font-bold text-white">Napa Valley Chardonnay 2020</h3>
+<p class="mb-6 text-sm leading-relaxed text-[#b99da1] line-clamp-2">Rich and buttery with vibrant acidity, featuring apple and toasted almond notes.</p>
+<button class="mt-auto flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-3 text-sm font-bold text-white transition-all hover:bg-red-700 hover:shadow-lg hover:shadow-primary/25">
+<span class="material-symbols-outlined text-[18px]">restaurant_menu</span>
+                            Generate Pairing
+                        </button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group relative flex flex-col overflow-hidden rounded-xl border border-white/5 bg-white/5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10">
+<div class="relative aspect-[3/4] overflow-hidden bg-[#2a1d1f]">
+<div class="absolute right-3 top-3 z-10 flex items-center gap-1 rounded-full bg-black/60 px-2 py-1 text-xs font-bold text-white backdrop-blur-md">
+<span class="material-symbols-outlined text-sm text-primary">smart_toy</span> AI Ready
+                        </div>
+<div class="absolute inset-0 z-0 bg-gradient-to-t from-[#221013] via-transparent to-transparent opacity-60"></div>
+<img alt="Elegant Pinot Noir bottle against dark background" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBk7iG4RNnxtwwhKdHTYU0efhmf9nJ2J5RyP-TVFMOui1vWam88iTc4Pr0TyC8lK0jf0xSEnhgwL3PzW-HAb-zpCU8Rr_fOWyEjpJxjW3TXC2PDERzze9vO43iSatgp-WtquBTfUXD5iVFKEpsDYYrXWsCUcUEQy1Ou6vmzJQ5r7QkLSb7J7sorUsWdv391kzw6bpSa0gKpy24Fr_0Og3DLHHITOXHzQfR25ZBuzKOD-ZiBBEzQzGpEZVkfk6SxeHKAoa7GV_T-9-Sz"/>
+</div>
+<div class="flex flex-1 flex-col p-5">
+<div class="mb-3 flex flex-wrap gap-2">
+<span class="rounded bg-white/10 px-2 py-1 text-[10px] uppercase tracking-wider text-white/70">Burgundy</span>
+<span class="rounded bg-white/10 px-2 py-1 text-[10px] uppercase tracking-wider text-white/70">Pinot Noir</span>
+</div>
+<h3 class="mb-1 text-xl font-bold text-white">Burgundy Pinot Noir 2019</h3>
+<p class="mb-6 text-sm leading-relaxed text-[#b99da1] line-clamp-2">Elegant and earthy with delicate red fruit flavors and silky tannins.</p>
+<button class="mt-auto flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-3 text-sm font-bold text-white transition-all hover:bg-red-700 hover:shadow-lg hover:shadow-primary/25">
+<span class="material-symbols-outlined text-[18px]">restaurant_menu</span>
+                            Generate Pairing
+                        </button>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="group relative flex flex-col overflow-hidden rounded-xl border border-white/5 bg-white/5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10">
+<div class="relative aspect-[3/4] overflow-hidden bg-[#2a1d1f]">
+<div class="absolute right-3 top-3 z-10 flex items-center gap-1 rounded-full bg-black/60 px-2 py-1 text-xs font-bold text-white backdrop-blur-md">
+<span class="material-symbols-outlined text-sm text-primary">smart_toy</span> AI Ready
+                        </div>
+<div class="absolute inset-0 z-0 bg-gradient-to-t from-[#221013] via-transparent to-transparent opacity-60"></div>
+<img alt="Sparkling Prosecco bottle with condensation" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByYOR8vBPmj_mt2T6ZjRh7h20CSEEfdDeW9mm9Y0qCMItsQaXIKWCkwzDMHgSGUvHjj0ymUd_efsHxqpy_zB_dV3HfGqnQOho5AGic5jxIWSFAtzwv1ulTQ2cX4zFwTeVSlc1hdhWGv614dfnef6bUstFj2sCNs7xyQbnPS4--v9Qg065KTOuqwRlHkmrWsZFyHTmu4xHaHQaF8rykEcmvsw279wF1SvWbuYBRiLUnRbTuyYei3w4wYkY7WqdDUH_eNCzl5dTHy4hj"/>
+</div>
+<div class="flex flex-1 flex-col p-5">
+<div class="mb-3 flex flex-wrap gap-2">
+<span class="rounded bg-white/10 px-2 py-1 text-[10px] uppercase tracking-wider text-white/70">Veneto</span>
+<span class="rounded bg-white/10 px-2 py-1 text-[10px] uppercase tracking-wider text-white/70">Glera</span>
+</div>
+<h3 class="mb-1 text-xl font-bold text-white">Valdobbiadene Prosecco</h3>
+<p class="mb-6 text-sm leading-relaxed text-[#b99da1] line-clamp-2">Crisp, aromatic sparkling wine with notes of pear, green apple, and white flowers.</p>
+<button class="mt-auto flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-3 text-sm font-bold text-white transition-all hover:bg-red-700 hover:shadow-lg hover:shadow-primary/25">
+<span class="material-symbols-outlined text-[18px]">restaurant_menu</span>
+                            Generate Pairing
+                        </button>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="group relative flex flex-col overflow-hidden rounded-xl border border-white/5 bg-white/5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10">
+<div class="relative aspect-[3/4] overflow-hidden bg-[#2a1d1f]">
+<div class="absolute right-3 top-3 z-10 flex items-center gap-1 rounded-full bg-black/60 px-2 py-1 text-xs font-bold text-white backdrop-blur-md">
+<span class="material-symbols-outlined text-sm text-primary">smart_toy</span> AI Ready
+                        </div>
+<div class="absolute inset-0 z-0 bg-gradient-to-t from-[#221013] via-transparent to-transparent opacity-60"></div>
+<img alt="Sauvignon Blanc bottle in a vineyard setting" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKITj2NWkOKEuRkjxhl2GE1LsuuVBlvJlL-KsYiI1GZzsohJN0aN86h8TyknOXUMQ5r4dkAwrfwVtBDycbl8IFpIVmjvk_hggmsMx8_yVCBxoxdagfth_wMF6fjkcsfKHTO5q8gwaXbM-XoN4uOxeXFgknmyV2_Q8wuWVmKh0oVoOk2eACOtW3MhwH3jDFgvgJPoL5nlkhvTbJ8G4gDpDqtAjyjrX8HmDOsJgz3QVilwOiDhrh5QgNMDfdqCYKbA8c_-5T7oMSg_wp"/>
+</div>
+<div class="flex flex-1 flex-col p-5">
+<div class="mb-3 flex flex-wrap gap-2">
+<span class="rounded bg-white/10 px-2 py-1 text-[10px] uppercase tracking-wider text-white/70">New Zealand</span>
+<span class="rounded bg-white/10 px-2 py-1 text-[10px] uppercase tracking-wider text-white/70">Sauvignon Blanc</span>
+</div>
+<h3 class="mb-1 text-xl font-bold text-white">Marlborough Sauvignon Blanc</h3>
+<p class="mb-6 text-sm leading-relaxed text-[#b99da1] line-clamp-2">Zesty and intense with passion fruit, gooseberry, and fresh cut grass aromas.</p>
+<button class="mt-auto flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-3 text-sm font-bold text-white transition-all hover:bg-red-700 hover:shadow-lg hover:shadow-primary/25">
+<span class="material-symbols-outlined text-[18px]">restaurant_menu</span>
+                            Generate Pairing
+                        </button>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="group relative flex flex-col overflow-hidden rounded-xl border border-white/5 bg-white/5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10">
+<div class="relative aspect-[3/4] overflow-hidden bg-[#2a1d1f]">
+<div class="absolute right-3 top-3 z-10 flex items-center gap-1 rounded-full bg-black/60 px-2 py-1 text-xs font-bold text-white backdrop-blur-md">
+<span class="material-symbols-outlined text-sm text-primary">smart_toy</span> AI Ready
+                        </div>
+<div class="absolute inset-0 z-0 bg-gradient-to-t from-[#221013] via-transparent to-transparent opacity-60"></div>
+<img alt="Bordeaux blend wine bottle on rustic wood" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCarsU3_bNcf-e6KpHQX9_DRyAqn5E9u-Jv-gXoFsm3S5weCYh6cSCLkn2zH1LMQehuPQy8emNlXfMbn8r8C9C8Yav8NIFbWPgIrYc-pD6IjURTyJEYYeIE3uNeKQtlxMli-Bz60eiYsGT4PlXxk3tmDaFJS9UQhfvXBH9cwgiPceweoq_UB3PpDWDUKYfCRUZwvtt-7Vt3xuNE6JJ4ZjrCvPTvxmbNko432ZdGvn2QohdWZ__0fMObNw4spMbRzTXobUkDV9nYug8c"/>
+</div>
+<div class="flex flex-1 flex-col p-5">
+<div class="mb-3 flex flex-wrap gap-2">
+<span class="rounded bg-white/10 px-2 py-1 text-[10px] uppercase tracking-wider text-white/70">Bordeaux</span>
+<span class="rounded bg-white/10 px-2 py-1 text-[10px] uppercase tracking-wider text-white/70">Merlot Blend</span>
+</div>
+<h3 class="mb-1 text-xl font-bold text-white">Bordeaux Merlot Blend</h3>
+<p class="mb-6 text-sm leading-relaxed text-[#b99da1] line-clamp-2">Plush and rounded with plum, black cherry, and subtle vanilla spice.</p>
+<button class="mt-auto flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-3 text-sm font-bold text-white transition-all hover:bg-red-700 hover:shadow-lg hover:shadow-primary/25">
+<span class="material-symbols-outlined text-[18px]">restaurant_menu</span>
+                            Generate Pairing
+                        </button>
+</div>
+</div>
+<!-- Card 7 -->
+<div class="group relative flex flex-col overflow-hidden rounded-xl border border-white/5 bg-white/5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10">
+<div class="relative aspect-[3/4] overflow-hidden bg-[#2a1d1f]">
+<div class="absolute right-3 top-3 z-10 flex items-center gap-1 rounded-full bg-black/60 px-2 py-1 text-xs font-bold text-white backdrop-blur-md">
+<span class="material-symbols-outlined text-sm text-primary">smart_toy</span> AI Ready
+                        </div>
+<div class="absolute inset-0 z-0 bg-gradient-to-t from-[#221013] via-transparent to-transparent opacity-60"></div>
+<img alt="Pale pink Rose wine bottle" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEMziranausLil-LBEDSqnFUQoFxKzjRSstHkrMZZQNlrFzhFpqWVRTeVp69QYIsowAiPWBtGV2i0Y88Fd1KEaJuiT_PpiX12cMceVirotKBnFEekDDymHpDyouGrjnQz7I0gmzNhX2KUjoNN99EIUHwFpem4aCOfc2DWDy2J3WVrD_Nb4Tt8mmKnBKVhnPXQwduGKD9BodloCcF6piRlUS1elmUkdr9VPZ3LxDm6ye1B0g5bYZgz0B0YaV3GJyvq60jB3XDdDXyTv"/>
+</div>
+<div class="flex flex-1 flex-col p-5">
+<div class="mb-3 flex flex-wrap gap-2">
+<span class="rounded bg-white/10 px-2 py-1 text-[10px] uppercase tracking-wider text-white/70">Provence</span>
+<span class="rounded bg-white/10 px-2 py-1 text-[10px] uppercase tracking-wider text-white/70">Rosé Blend</span>
+</div>
+<h3 class="mb-1 text-xl font-bold text-white">Provence Rosé</h3>
+<p class="mb-6 text-sm leading-relaxed text-[#b99da1] line-clamp-2">Dry and refreshing with strawberry, citrus zest, and mineral undertones.</p>
+<button class="mt-auto flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-3 text-sm font-bold text-white transition-all hover:bg-red-700 hover:shadow-lg hover:shadow-primary/25">
+<span class="material-symbols-outlined text-[18px]">restaurant_menu</span>
+                            Generate Pairing
+                        </button>
+</div>
+</div>
+<!-- Card 8 -->
+<div class="group relative flex flex-col overflow-hidden rounded-xl border border-white/5 bg-white/5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10">
+<div class="relative aspect-[3/4] overflow-hidden bg-[#2a1d1f]">
+<div class="absolute right-3 top-3 z-10 flex items-center gap-1 rounded-full bg-black/60 px-2 py-1 text-xs font-bold text-white backdrop-blur-md">
+<span class="material-symbols-outlined text-sm text-primary">smart_toy</span> AI Ready
+                        </div>
+<div class="absolute inset-0 z-0 bg-gradient-to-t from-[#221013] via-transparent to-transparent opacity-60"></div>
+<img alt="Bold Cabernet Sauvignon bottle on dark slate" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwqwtx1KiNdYyB6YKOO1Hm75WH1pCo-bMF7SfUTwi4e_sJKhk5qwo74SaiyQukXMd1wdyqikmwMJ5Nk_a_G2aII3tthi4X72-B-91oa6C9cUi0A9x4SkzLxBsIao7VcbvI8G0BU_OAMLZIFSMlG09ev8Ku1OcWCrbtOUxqyaqFdghs576_-OvIEgK8PHinml1qejvy_KtFdabwBaWKuk1RnwwZblPCg8Y0P4UUpIb4TErqFg33Qlnbv4c2KycJ8pVo2AljeGRN5iex"/>
+</div>
+<div class="flex flex-1 flex-col p-5">
+<div class="mb-3 flex flex-wrap gap-2">
+<span class="rounded bg-white/10 px-2 py-1 text-[10px] uppercase tracking-wider text-white/70">California</span>
+<span class="rounded bg-white/10 px-2 py-1 text-[10px] uppercase tracking-wider text-white/70">Cabernet</span>
+</div>
+<h3 class="mb-1 text-xl font-bold text-white">Cabernet Sauvignon</h3>
+<p class="mb-6 text-sm leading-relaxed text-[#b99da1] line-clamp-2">Bold tannins with blackberry, dark chocolate, and cedar notes.</p>
+<button class="mt-auto flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-3 text-sm font-bold text-white transition-all hover:bg-red-700 hover:shadow-lg hover:shadow-primary/25">
+<span class="material-symbols-outlined text-[18px]">restaurant_menu</span>
+                            Generate Pairing
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Simple -->
+<footer class="mt-auto border-t border-white/5 bg-background-dark py-8 text-center text-sm text-[#b99da1]">
+<p>© 2024 Selezione Vino. Drink Responsibly.</p>
+</footer>
+</body></html>
